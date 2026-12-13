@@ -1,0 +1,239 @@
+@use '../../../styles/variables' as *;
+
+.hero {
+  background: linear-gradient(rgba(6, 36, 21, 0.85), rgba(6, 36, 21, 0.9)),
+    url('/images/porsche-911.jpg') center/cover no-repeat;
+  color: $color-surface-white;
+  padding: $space-xl $space-sm;
+  text-align: center;
+  border-bottom: 4px solid $color-leather;
+
+  @media (min-width: $bp-tablet) {
+    padding: 5.5rem $space-md;
+  }
+
+  &__container {
+    max-width: 820px;
+    margin: 0 auto;
+  }
+
+  &__badge {
+    display: inline-block;
+    padding: 0.3rem 0.85rem;
+    background-color: $color-burgundy;
+    border: 1px solid $color-chrome;
+    border-radius: 999px;
+    font-size: $fs-xs;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    margin-bottom: $space-sm;
+  }
+
+  &__title {
+    color: $color-surface-white;
+    font-size: $fs-xl;
+    margin-bottom: $space-sm;
+
+    @media (min-width: $bp-tablet) {
+      font-size: $fs-2xl;
+    }
+  }
+
+  &__subtitle {
+    color: $color-chrome-light;
+    font-size: $fs-md;
+    margin-bottom: $space-md;
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    gap: $space-sm;
+    justify-content: center;
+
+    @media (min-width: $bp-tablet) {
+      flex-direction: row;
+    }
+  }
+
+  &__btn {
+    display: inline-block;
+    padding: 0.8rem 1.6rem;
+    border-radius: $radius-sm;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.2s ease;
+
+    &--primary {
+      background-color: $color-leather;
+      color: $color-surface-white;
+      border: 1px solid $color-leather-light;
+
+      &:hover {
+        background-color: $color-burgundy;
+      }
+    }
+
+    &--secondary {
+      background-color: transparent;
+      color: $color-surface-white;
+      border: 1px solid $color-chrome;
+
+      &:hover {
+        background-color: rgba(255, 255, 255, 0.12);
+      }
+    }
+  }
+}
+
+.featured {
+  max-width: $bp-desktop;
+  margin: 0 auto;
+  padding: $space-lg $space-sm;
+
+  @media (min-width: $bp-tablet) {
+    padding: $space-xl $space-md;
+  }
+
+  &__header {
+    text-align: center;
+    margin-bottom: $space-md;
+  }
+
+  &__title {
+    font-size: $fs-xl;
+    margin-bottom: 0.35rem;
+  }
+
+  &__subtitle {
+    color: $color-text-muted;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-md;
+
+    @media (min-width: $bp-tablet) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  &__footer {
+    text-align: center;
+    margin-top: $space-md;
+  }
+
+  &__link {
+    color: $color-racing-green;
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 2px solid $color-leather;
+    padding-bottom: 0.2rem;
+
+    &:hover {
+      color: $color-burgundy;
+    }
+  }
+}
+
+.featured-card {
+  background-color: $color-surface-white;
+  border: 1px solid $color-chrome;
+  border-radius: $radius-md;
+  overflow: hidden;
+  box-shadow: $shadow-card;
+
+  &__image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+  }
+
+  &__body {
+    padding: $space-md;
+  }
+
+  &__meta {
+    font-size: $fs-xs;
+    font-weight: 700;
+    color: $color-leather;
+    text-transform: uppercase;
+  }
+
+  &__title {
+    font-size: $fs-md;
+    margin: 0.3rem 0 $space-xs;
+  }
+
+  &__text {
+    font-size: $fs-sm;
+    color: $color-text-muted;
+  }
+}
+
+.location {
+  background-color: $color-surface-white;
+  border-top: 1px solid $color-chrome;
+  padding: $space-lg $space-sm;
+
+  @media (min-width: $bp-tablet) {
+    padding: $space-xl $space-md;
+  }
+
+  &__container {
+    max-width: $bp-desktop;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-md;
+    align-items: center;
+
+    @media (min-width: $bp-tablet) {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  &__tag {
+    font-size: $fs-xs;
+    font-weight: 700;
+    color: $color-burgundy;
+    text-transform: uppercase;
+  }
+
+  &__title {
+    font-size: $fs-xl;
+    margin: 0.3rem 0 $space-sm;
+  }
+
+  &__text {
+    color: $color-text-muted;
+    margin-bottom: $space-sm;
+  }
+
+  &__details {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    font-size: $fs-sm;
+    background-color: $color-bg-cream;
+    padding: $space-sm;
+    border-left: 4px solid $color-racing-green;
+    border-radius: $radius-sm;
+  }
+
+  &__map {
+    border: 2px solid $color-chrome;
+    border-radius: $radius-md;
+    overflow: hidden;
+    height: 300px;
+  }
+
+  &__iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+}

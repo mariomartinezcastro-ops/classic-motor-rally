@@ -1,1 +1,70 @@
-<p>home works!</p>
+<section class="hero">
+  <div class="hero__container">
+    <span class="hero__badge">Edición Inaugural · Primavera 2027</span>
+    <h1 class="hero__title">I Rally & Concentración Histórica Classic Motor</h1>
+    <p class="hero__subtitle">
+      Elegancia atemporal, ingeniería clásica y precisión cronometrada en un recorrido exclusivo para automóviles históricos anteriores a 1995.
+    </p>
+    <div class="hero__actions">
+      <a routerLink="/inscripcion" class="hero__btn hero__btn--primary">Inscribir vehículo</a>
+      <a routerLink="/catalogo" class="hero__btn hero__btn--secondary">Ver participantes</a>
+    </div>
+  </div>
+</section>
+
+<section class="featured">
+  <div class="featured__container">
+    <header class="featured__header">
+      <h2 class="featured__title">Joyas Confirmadas</h2>
+      <p class="featured__subtitle">Una selección de los automóviles históricos que encabezarán la salida oficial.</p>
+    </header>
+
+    <div class="featured__grid">
+      @for (car of featuredVehicles; track car.id) {
+        <article class="featured-card">
+          <img
+            [src]="car.image"
+            [alt]="car.brand + ' ' + car.model + ' año ' + car.year"
+            class="featured-card__image"
+            loading="lazy"
+          />
+          <div class="featured-card__body">
+            <span class="featured-card__meta">Dorsal #{{ car.dorsal }} · {{ car.year }}</span>
+            <h3 class="featured-card__title">{{ car.brand }} {{ car.model }}</h3>
+            <p class="featured-card__text">{{ car.history }}</p>
+          </div>
+        </article>
+      }
+    </div>
+
+    <div class="featured__footer">
+      <a routerLink="/catalogo" class="featured__link">Explorar el catálogo completo →</a>
+    </div>
+  </div>
+</section>
+
+<section class="location">
+  <div class="location__container">
+    <div class="location__info">
+      <span class="location__tag">Parque Cerrado y Salida</span>
+      <h2 class="location__title">Punto de Encuentro Oficial</h2>
+      <p class="location__text">
+        La concentración y verificaciones técnicas previas tendrán lugar en la explanada histórica del Real Sitio de El Pardo (Madrid), con acceso directo para remolques y zona de asistencia.
+      </p>
+      <ul class="location__details">
+        <li><strong>Lugar:</strong> Explanada Palacio Real de El Pardo, Madrid</li>
+        <li><strong>Apertura Parque Cerrado:</strong> 08:00 h</li>
+        <li><strong>Salida Primer Participante:</strong> 09:30 h</li>
+      </ul>
+    </div>
+
+    <div class="location__map">
+      <iframe
+        title="Mapa del punto de encuentro en El Pardo, Madrid"
+        src="https://www.openstreetmap.org/export/embed.html?bbox=-3.7885%2C40.5145%2C-3.7685%2C40.5255&layer=mapnik&marker=40.5200%2C-3.7785"
+        class="location__iframe"
+        loading="lazy"
+      ></iframe>
+    </div>
+  </div>
+</section>

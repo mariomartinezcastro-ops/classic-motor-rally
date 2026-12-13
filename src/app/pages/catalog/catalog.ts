@@ -13,16 +13,14 @@ export class Catalog {
   //Signal con los datos cargados del JSON local
   readonly vehicles = signal<Vehicle[]>(vehiclesData as Vehicle[]);
 
-  //Signals de estado para los filtros en tiempo real
-  readonly searchQuery = signal<string>('');
-  readonly selectedCategory = signal<string>('Todas');
+  readonly searchQuery = signal<string>(''); //Guarda lo q se va escribiendo
+  readonly selectedCategory = signal<string>('Todas'); //Guarda el boton seleccionado
 
   //Signal para mostrar la ficha técnica detallada de un vehículo
   readonly selectedVehicle = signal<Vehicle | null>(null);
 
   readonly categories = ['Todas', 'Sport Clásico', 'Gran Turismo', 'Turismo Histórico', 'Rally Grupo B'];
 
-  //Signal computado: se recalcula solo cuando cambian searchQuery o selectedCategory
   readonly filteredVehicles = computed(() => {
     const query = this.searchQuery().toLowerCase().trim();
     const category = this.selectedCategory();

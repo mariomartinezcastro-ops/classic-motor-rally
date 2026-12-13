@@ -1,1 +1,45 @@
-<p>itinerary works!</p>
+<section class="itinerary">
+  <header class="itinerary__header">
+    <h1 class="itinerary__title">Itinerario y Programa Oficial</h1>
+    <p class="itinerary__subtitle">Cronograma detallado de la jornada y trazado de las etapas de regularidad por la Sierra de Madrid.</p>
+  </header>
+
+  <div class="itinerary__layout">
+    <div class="timeline">
+      @for (item of schedule; track item.time) {
+        <article class="timeline__item">
+          <div class="timeline__time">{{ item.time }} h</div>
+          <div class="timeline__card">
+            <span class="timeline__stage">{{ item.stage }}</span>
+            <h2 class="timeline__title">{{ item.title }}</h2>
+            <p class="timeline__location">Ubicación: {{ item.location }}</p>
+            <p class="timeline__desc">{{ item.description }}</p>
+          </div>
+        </article>
+      }
+    </div>
+
+    <aside class="route-map">
+      <h2 class="route-map__title">Mapa General de la Ruta</h2>
+      <p class="route-map__text">Recorrido total de 152 km con dos sectores cronometrados de regularidad en carretera abierta.</p>
+      <div class="route-map__frame">
+        <iframe
+          title="Mapa de las etapas del rally en la Sierra de Madrid"
+          src="https://www.openstreetmap.org/export/embed.html?bbox=-4.2500%2C40.4500%2C-3.7500%2C40.6500&layer=mapnik&marker=40.5890%2C-4.1475"
+          class="route-map__iframe"
+          loading="lazy"
+        ></iframe>
+      </div>
+      <div class="route-map__summary">
+        <div class="route-map__stat">
+          <span>Distancia Total</span>
+          <strong>152 km</strong>
+        </div>
+        <div class="route-map__stat">
+          <span>Tramos Regularidad</span>
+          <strong>2 Etapas</strong>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
