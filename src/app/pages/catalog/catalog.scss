@@ -313,3 +313,23 @@
     }
   }
 }
+
+.vehicle-card__actions {
+  margin-top: auto;
+  display: flex;
+  gap: $space-xs;
+
+  .vehicle-card__btn {
+    margin-top: 0;
+    flex: 1;
+
+    &--danger {
+      flex: 0 0 auto;
+      background-color: $color-burgundy;
+
+      &:hover {
+        background-color: $color-error;
+      }
+    }
+  }
+}

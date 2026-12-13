@@ -1,1 +1,150 @@
-<p>registration works!</p>
+<section class="registration">
+  <header class="registration__header">
+    <h1 class="registration__title">Inscripción Oficial de Participantes</h1>
+    <p class="registration__subtitle">Complete la ficha del equipo y del vehículo histórico (fabricación anterior a 1995) para incorporarlo al catálogo oficial.</p>
+  </header>
+
+  @if (submitted() && registeredSummary(); as summary) {
+    <div class="registration__alert" role="status" aria-live="polite">
+      <h2 class="registration__alert-title">Vehículo inscrito y publicado en el catálogo</h2>
+      <p><strong>Piloto:</strong> {{ summary.driver }}</p>
+      <p><strong>Vehículo:</strong> {{ summary.car }} · <em>{{ summary.category }}</em></p>
+      <p class="registration__alert-note">El automóvil ya está disponible en el listado oficial de participantes.</p>
+      <div class="registration__alert-actions">
+        <a routerLink="/catalogo" class="registration__btn">Ver en el catálogo</a>
+        <button type="button" class="registration__btn registration__btn--secondary" (click)="submitted.set(false)">Registrar otro vehículo</button>
+      </div>
+    </div>
+  } @else {
+    <form class="form" [formGroup]="registrationForm" (ngSubmit)="onSubmit()" novalidate>
+      <fieldset class="form__fieldset">
+        <legend class="form__legend">Datos del Equipo</legend>
+
+        <div class="form__grid">
+          <div class="form__group">
+            <label for="driverName" class="form__label">Nombre y apellidos del piloto *</label>
+            <input id="driverName" type="text" formControlName="driverName" class="form__input" placeholder="Ej. Carlos Sainz" />
+            @if (hasError('driverName', 'required')) {
+              <span class="form__error">El nombre del piloto es obligatorio.</span>
+            }
+            @if (hasError('driverName', 'minlength')) {
+              <span class="form__error">Introduce al menos 3 caracteres.</span>
+            }
+          </div>
+
+          <div class="form__group">
+            <label for="coDriverName" class="form__label">Nombre del copiloto (opcional)</label>
+            <input id="coDriverName" type="text" formControlName="coDriverName" class="form__input" placeholder="Ej. Luis Moya" />
+          </div>
+
+          <div class="form__group">
+            <label for="email" class="form__label">Correo electrónico *</label>
+            <input id="email" type="email" formControlName="email" class="form__input" placeholder="piloto@classicmotor.es" />
+            @if (hasError('email', 'required')) {
+              <span class="form__error">El correo electrónico es obligatorio.</span>
+            }
+            @if (hasError('email', 'email')) {
+              <span class="form__error">Introduce un formato de correo válido.</span>
+            }
+          </div>
+
+          <div class="form__group">
+            <label for="phone" class="form__label">Teléfono de contacto (9 dígitos) *</label>
+            <input id="phone" type="tel" formControlName="phone" class="form__input" placeholder="600123456" />
+            @if (hasError('phone', 'required')) {
+              <span class="form__error">El teléfono es obligatorio.</span>
+            }
+            @if (hasError('phone', 'pattern')) {
+              <span class="form__error">Debe contener 9 números sin espacios.</span>
+            }
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="form__fieldset">
+        <legend class="form__legend">Ficha del Vehículo Histórico</legend>
+
+        <div class="form__grid">
+          <div class="form__group">
+            <label for="carBrand" class="form__label">Marca *</label>
+            <input id="carBrand" type="text" formControlName="carBrand" class="form__input" placeholder="Ej. Seat" />
+            @if (hasError('carBrand', 'required')) {
+              <span class="form__error">Indica la marca del vehículo.</span>
+            }
+          </div>
+
+          <div class="form__group">
+            <label for="carModel" class="form__label">Modelo exacto *</label>
+            <input id="carModel" type="text" formControlName="carModel" class="form__input" placeholder="Ej. 124 Sport 1800" />
+            @if (hasError('carModel', 'required')) {
+              <span class="form__error">Indica el modelo del vehículo.</span>
+            }
+          </div>
+
+          <div class="form__group">
+            <label for="carYear" class="form__label">Año de fabricación (1920 - 1995) *</label>
+            <input id="carYear" type="number" formControlName="carYear" class="form__input" />
+            @if (hasError('carYear', 'min') || hasError('carYear', 'max') || hasError('carYear', 'required')) {
+              <span class="form__error">El vehículo debe haberse fabricado entre 1920 y 1995.</span>
+            }
+          </div>
+
+          <div class="form__group">
+            <label for="category" class="form__label">Categoría *</label>
+            <select id="category" formControlName="category" class="form__input">
+              <option value="Sport Clásico">Sport Clásico</option>
+              <option value="Gran Turismo">Gran Turismo</option>
+              <option value="Turismo Histórico">Turismo Histórico</option>
+              <option value="Rally Grupo B">Rally Grupo B</option>
+            </select>
+          </div>
+
+          <div class="form__group">
+            <label for="power" class="form__label">Potencia homologada *</label>
+            <input id="power" type="text" formControlName="power" class="form__input" placeholder="Ej. 118 CV" />
+            @if (hasError('power', 'required')) {
+              <span class="form__error">Indica la potencia del vehículo.</span>
+            }
+          </div>
+
+          <div class="form__group">
+            <label for="plate" class="form__label">Matrícula / Placa histórica *</label>
+            <input id="plate" type="text" formControlName="plate" class="form__input" placeholder="Ej. M-4521-AB" />
+            @if (hasError('plate', 'required') || hasError('plate', 'minlength')) {
+              <span class="form__error">Introduce una matrícula válida.</span>
+            }
+          </div>
+
+          <div class="form__group form__group--full">
+            <label for="history" class="form__label">Breve historial y estado de conservación *</label>
+            <textarea id="history" rows="3" formControlName="history" class="form__input" placeholder="Ej. Restauración integral respetando especificaciones originales de fábrica."></textarea>
+            @if (hasError('history', 'required') || hasError('history', 'minlength')) {
+              <span class="form__error">Describe brevemente el vehículo (mínimo 10 caracteres).</span>
+            }
+          </div>
+
+          <div class="form__group form__group--full">
+            <label for="carPhoto" class="form__label">Fotografía del vehículo (opcional)</label>
+            <input id="carPhoto" type="file" accept="image/*" class="form__input" (change)="onFileSelected($event)" />
+            @if (imagePreview(); as preview) {
+              <img [src]="preview" alt="Vista previa del vehículo a inscribir" class="form__preview" />
+            }
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="form__checkbox">
+        <input id="acceptRules" type="checkbox" formControlName="acceptRules" />
+        <label for="acceptRules">Acepto el reglamento técnico de regularidad y confirmo que el vehículo dispone de ITV y seguro en vigor. *</label>
+      </div>
+      @if (hasError('acceptRules', 'required')) {
+        <span class="form__error">Debes aceptar el reglamento para completar la inscripción.</span>
+      }
+
+      @if (formErrorMessage()) {
+        <p class="form__error" role="alert">{{ formErrorMessage() }}</p>
+      }
+      <button type="submit" class="registration__btn">Enviar solicitud de inscripción</button>
+    </form>
+  }
+</section>

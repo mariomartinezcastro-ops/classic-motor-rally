@@ -67,6 +67,17 @@
             <button type="button" class="vehicle-card__btn" (click)="openDetails(car)">
               Ver ficha técnica
             </button>
+
+            @if (car.id > 6) {
+                <button
+                  type="button"
+                  class="vehicle-card__btn vehicle-card__btn--danger"
+                  (click)="deleteVehicle(car.id)"
+                  [attr.aria-label]="'Eliminar ' + car.brand + ' ' + car.model"
+                >
+                  Eliminar
+                </button>
+              }
           </div>
         </article>
       }

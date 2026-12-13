@@ -1,0 +1,247 @@
+@use '../../../styles/variables' as *;
+
+.guide {
+  max-width: $bp-desktop;
+  margin: 0 auto;
+  padding: $space-md $space-sm;
+
+  @media (min-width: $bp-tablet) {
+    padding: $space-lg $space-md;
+  }
+
+  &__header {
+    text-align: center;
+    margin-bottom: $space-lg;
+  }
+
+  &__badge {
+    display: inline-block;
+    background-color: $color-burgundy;
+    color: $color-surface-white;
+    font-size: $fs-xs;
+    font-weight: 700;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    margin-bottom: $space-xs;
+  }
+
+  &__title {
+    font-size: $fs-xl;
+    margin-bottom: $space-xs;
+  }
+
+  &__subtitle {
+    color: $color-text-muted;
+  }
+
+  &__section {
+    background-color: $color-surface-white;
+    border: 1px solid $color-chrome;
+    border-radius: $radius-md;
+    padding: $space-md;
+    margin-bottom: $space-md;
+    box-shadow: $shadow-card;
+  }
+
+  &__heading {
+    font-size: $fs-lg;
+    padding-bottom: $space-xs;
+    border-bottom: 2px solid $color-leather;
+    margin-bottom: $space-md;
+  }
+
+  &__note {
+    font-size: $fs-sm;
+    color: $color-text-muted;
+    margin-bottom: $space-sm;
+  }
+
+  &__colors {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-sm;
+
+    @media (min-width: $bp-tablet) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (min-width: $bp-desktop) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  &__typography {
+    display: flex;
+    flex-direction: column;
+    gap: $space-md;
+  }
+
+  &__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-sm;
+    align-items: center;
+  }
+
+  &__components {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-md;
+
+    @media (min-width: $bp-tablet) {
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+    }
+  }
+}
+
+.swatch {
+  border: 1px solid $color-chrome;
+  border-radius: $radius-sm;
+  overflow: hidden;
+
+  &__color {
+    height: 80px;
+    border-bottom: 1px solid $color-chrome;
+  }
+
+  &__info {
+    padding: $space-sm;
+  }
+
+  &__name {
+    font-size: $fs-md;
+  }
+
+  &__var {
+    display: block;
+    font-size: $fs-xs;
+    color: $color-burgundy;
+    margin: 0.25rem 0;
+  }
+
+  &__usage {
+    font-size: $fs-xs;
+    color: $color-text-muted;
+  }
+}
+
+.type-row {
+  border-bottom: 1px solid $color-chrome-light;
+  padding-bottom: $space-xs;
+
+  &__meta {
+    display: block;
+    font-size: $fs-xs;
+    color: $color-text-muted;
+    margin-bottom: 0.25rem;
+  }
+
+  &__sample {
+    font-size: $fs-base;
+
+    &--h1 {
+      font-family: $font-display;
+      font-size: $fs-xl;
+      color: $color-racing-green;
+      font-weight: 700;
+    }
+
+    &--h2 {
+      font-family: $font-display;
+      font-size: $fs-lg;
+      color: $color-racing-green;
+      font-weight: 700;
+    }
+
+    &--h3 {
+      font-family: $font-display;
+      font-size: $fs-md;
+      color: $color-racing-green;
+      font-weight: 700;
+    }
+  }
+}
+
+.btn {
+  padding: 0.65rem 1.25rem;
+  border-radius: $radius-sm;
+  font-family: inherit;
+  font-size: $fs-sm;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+
+  &--primary {
+    background-color: $color-racing-green;
+    color: $color-surface-white;
+
+    &:hover:not(:disabled) {
+      background-color: $color-racing-green-dark;
+    }
+  }
+
+  &--hover-demo {
+    background-color: $color-racing-green-dark;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  }
+
+  &--secondary {
+    background-color: $color-leather;
+    color: $color-surface-white;
+
+    &:hover {
+      background-color: $color-burgundy;
+    }
+  }
+
+  &--outline {
+    background-color: transparent;
+    border-color: $color-racing-green;
+    color: $color-racing-green;
+
+    &:hover {
+      background-color: $color-racing-green;
+      color: $color-surface-white;
+    }
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.base-card {
+  border: 1px solid $color-chrome;
+  border-radius: $radius-md;
+  padding: $space-md;
+  box-shadow: $shadow-card;
+
+  &__badge {
+    font-size: $fs-xs;
+    font-weight: 700;
+    color: $color-leather;
+    text-transform: uppercase;
+  }
+
+  &__title {
+    font-size: $fs-md;
+    margin: 0.25rem 0;
+  }
+
+  &__text {
+    font-size: $fs-sm;
+    color: $color-text-muted;
+  }
+}
+
+.base-alert {
+  background-color: $color-bg-cream;
+  border: 1px solid $color-chrome;
+  border-left: 4px solid $color-racing-green;
+  padding: $space-sm;
+  border-radius: $radius-sm;
+  font-size: $fs-sm;
+}

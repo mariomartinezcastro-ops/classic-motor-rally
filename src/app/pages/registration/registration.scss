@@ -1,0 +1,174 @@
+@use '../../../styles/variables' as *;
+
+.registration {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: $space-md $space-sm;
+
+  @media (min-width: $bp-tablet) {
+    padding: $space-lg $space-md;
+  }
+
+  &__header {
+    text-align: center;
+    margin-bottom: $space-md;
+  }
+
+  &__title {
+    font-size: $fs-xl;
+    margin-bottom: $space-xs;
+  }
+
+  &__subtitle {
+    color: $color-text-muted;
+  }
+
+  &__alert {
+    background-color: $color-surface-white;
+    border: 2px solid $color-success;
+    border-radius: $radius-md;
+    padding: $space-md;
+    display: flex;
+    flex-direction: column;
+    gap: $space-xs;
+  }
+
+  &__alert-title {
+    color: $color-success;
+    font-size: $fs-lg;
+  }
+
+  &__alert-note {
+    font-size: $fs-sm;
+    color: $color-text-muted;
+    margin: $space-xs 0;
+  }
+
+  &__alert-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-sm;
+    margin-top: $space-xs;
+  }
+
+  &__btn {
+    align-self: flex-start;
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    background-color: $color-racing-green;
+    color: $color-surface-white;
+    border: none;
+    border-radius: $radius-sm;
+    font-family: inherit;
+    font-size: $fs-base;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background-color: $color-racing-green-dark;
+    }
+
+    &--secondary {
+      background-color: $color-leather;
+
+      &:hover {
+        background-color: $color-burgundy;
+      }
+    }
+  }
+}
+
+.form {
+  background-color: $color-surface-white;
+  border: 1px solid $color-chrome;
+  border-radius: $radius-md;
+  padding: $space-md;
+  box-shadow: $shadow-card;
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+
+  &__fieldset {
+    border: 1px solid $color-chrome;
+    border-radius: $radius-sm;
+    padding: $space-sm;
+
+    @media (min-width: $bp-tablet) {
+      padding: $space-md;
+    }
+  }
+
+  &__legend {
+    font-family: $font-display;
+    font-weight: 700;
+    color: $color-burgundy;
+    padding: 0 0.5rem;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-sm;
+
+    @media (min-width: $bp-tablet) {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  &__group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+
+    &--full {
+      @media (min-width: $bp-tablet) {
+        grid-column: 1 / -1;
+      }
+    }
+  }
+
+  &__label {
+    font-size: $fs-sm;
+    font-weight: 600;
+  }
+
+  &__input {
+    padding: 0.6rem 0.8rem;
+    border: 1px solid $color-chrome;
+    border-radius: $radius-sm;
+    font-family: inherit;
+    font-size: $fs-base;
+
+    &.ng-invalid.ng-touched {
+      border-color: $color-error;
+    }
+  }
+
+  &__preview {
+    margin-top: $space-xs;
+    width: 220px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: $radius-sm;
+    border: 1px solid $color-chrome;
+  }
+
+  &__error {
+    font-size: $fs-xs;
+    color: $color-error;
+    font-weight: 600;
+  }
+
+  &__checkbox {
+    display: flex;
+    align-items: flex-start;
+    gap: $space-xs;
+    font-size: $fs-sm;
+
+    input {
+      margin-top: 0.25rem;
+    }
+  }
+}
