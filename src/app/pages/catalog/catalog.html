@@ -1,1 +1,119 @@
-<p>catalog works!</p>
+<section class="catalog">
+  <header class="catalog__header">
+    <h1 class="catalog__title">Catálogo Oficial de Participantes</h1>
+    <p class="catalog__subtitle">Explora los vehículos inscritos en esta edición y consulta su ficha técnica completa.</p>
+  </header>
+
+  <div class="catalog__controls" role="search" aria-label="Filtrar vehículos">
+    <div class="catalog__search">
+      <label for="search-input" class="catalog__label">Buscar por marca, modelo, año o dorsal:</label>
+      <input
+        id="search-input"
+        type="search"
+        class="catalog__input"
+        placeholder="Ej. Porsche, 1963, 04..."
+        [value]="searchQuery()"
+        (input)="onSearch($event)"
+      />
+    </div>
+
+    <div class="catalog__categories" role="group" aria-label="Filtrar por categoría">
+      @for (cat of categories; track cat) {
+        <button
+          type="button"
+          class="catalog__chip"
+          [class.catalog__chip--active]="selectedCategory() === cat"
+          (click)="selectCategory(cat)"
+        >
+          {{ cat }}
+        </button>
+      }
+    </div>
+  </div>
+
+  <p class="catalog__count" aria-live="polite">
+    Mostrando <strong>{{ filteredVehicles().length }}</strong> de {{ vehicles().length }} vehículos inscritos
+  </p>
+
+  @if (filteredVehicles().length > 0) {
+    <div class="catalog__grid">
+      @for (car of filteredVehicles(); track car.id) {
+        <article class="vehicle-card">
+          <div class="vehicle-card__media">
+            <img
+              [src]="car.image"
+              [alt]="car.brand + ' ' + car.model + ' de ' + car.year"
+              class="vehicle-card__image"
+              loading="lazy"
+            />
+            <span class="vehicle-card__dorsal">#{{ car.dorsal }}</span>
+          </div>
+
+          <div class="vehicle-card__body">
+            <span class="vehicle-card__category">{{ car.category }}</span>
+            <h2 class="vehicle-card__title">{{ car.brand }} {{ car.model }}</h2>
+
+            <dl class="vehicle-card__specs">
+              <div class="vehicle-card__spec">
+                <dt>Año:</dt>
+                <dd>{{ car.year }}</dd>
+              </div>
+              <div class="vehicle-card__spec">
+                <dt>Potencia:</dt>
+                <dd>{{ car.power }}</dd>
+              </div>
+            </dl>
+
+            <button type="button" class="vehicle-card__btn" (click)="openDetails(car)">
+              Ver ficha técnica
+            </button>
+          </div>
+        </article>
+      }
+    </div>
+  } @else {
+    <div class="catalog__empty">
+      <p>No se han encontrado vehículos que coincidan con tu búsqueda.</p>
+      <button type="button" class="vehicle-card__btn" (click)="searchQuery.set(''); selectedCategory.set('Todas')">
+        Restablecer filtros
+      </button>
+    </div>
+  }
+
+  @if (selectedVehicle(); as car) {
+    <div class="spec-modal" role="dialog" aria-modal="true" [attr.aria-label]="'Ficha técnica de ' + car.brand + ' ' + car.model">
+      <div class="spec-modal__backdrop" (click)="closeDetails()"></div>
+      <article class="spec-modal__content">
+        <header class="spec-modal__header">
+          <div>
+            <span class="spec-modal__badge">Dorsal #{{ car.dorsal }} · {{ car.category }}</span>
+            <h2 class="spec-modal__title">{{ car.brand }} {{ car.model }}</h2>
+          </div>
+          <button type="button" class="spec-modal__close" (click)="closeDetails()" aria-label="Cerrar ficha técnica">×</button>
+        </header>
+
+        <img [src]="car.image" [alt]="car.brand + ' ' + car.model" class="spec-modal__image" />
+
+        <dl class="spec-modal__list">
+          <div class="spec-modal__item">
+            <dt>Año de fabricación</dt>
+            <dd>{{ car.year }}</dd>
+          </div>
+          <div class="spec-modal__item">
+            <dt>Categoría oficial</dt>
+            <dd>{{ car.category }}</dd>
+          </div>
+          <div class="spec-modal__item">
+            <dt>Potencia declarada</dt>
+            <dd>{{ car.power }}</dd>
+          </div>
+        </dl>
+
+        <div class="spec-modal__history">
+          <h3>Historial y palmarés</h3>
+          <p>{{ car.history }}</p>
+        </div>
+      </article>
+    </div>
+  }
+</section>

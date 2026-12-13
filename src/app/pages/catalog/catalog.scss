@@ -1,0 +1,315 @@
+@use '../../../styles/variables' as *;
+
+.catalog {
+  max-width: $bp-desktop;
+  margin: 0 auto;
+  padding: $space-md $space-sm;
+
+  @media (min-width: $bp-tablet) {
+    padding: $space-lg $space-md;
+  }
+
+  &__header {
+    text-align: center;
+    margin-bottom: $space-md;
+  }
+
+  &__title {
+    font-size: $fs-xl;
+    margin-bottom: $space-xs;
+  }
+
+  &__subtitle {
+    color: $color-text-muted;
+    max-width: 60ch;
+    margin: 0 auto;
+  }
+
+  &__controls {
+    background-color: $color-surface-white;
+    border: 1px solid $color-chrome;
+    border-radius: $radius-md;
+    padding: $space-sm;
+    margin-bottom: $space-md;
+    display: flex;
+    flex-direction: column;
+    gap: $space-sm;
+
+    @media (min-width: $bp-tablet) {
+      padding: $space-md;
+    }
+  }
+
+  &__label {
+    display: block;
+    font-size: $fs-sm;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+    color: $color-racing-green;
+  }
+
+  &__input {
+    width: 100%;
+    padding: 0.65rem 0.9rem;
+    border: 1px solid $color-chrome;
+    border-radius: $radius-sm;
+    font-family: inherit;
+    font-size: $fs-base;
+
+    &:focus {
+      border-color: $color-racing-green;
+    }
+  }
+
+  &__categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-xs;
+  }
+
+  &__chip {
+    padding: 0.45rem 0.9rem;
+    border: 1px solid $color-chrome;
+    background-color: $color-chrome-light;
+    color: $color-text-dark;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: $fs-sm;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover {
+      border-color: $color-racing-green;
+    }
+
+    &--active {
+      background-color: $color-racing-green;
+      color: $color-surface-white;
+      border-color: $color-racing-green;
+    }
+  }
+
+  &__count {
+    font-size: $fs-sm;
+    color: $color-text-muted;
+    margin-bottom: $space-sm;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-md;
+
+    @media (min-width: $bp-tablet) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (min-width: $bp-desktop) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  &__empty {
+    text-align: center;
+    padding: $space-lg;
+    background-color: $color-surface-white;
+    border-radius: $radius-md;
+    border: 1px solid $color-chrome;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: $space-sm;
+  }
+}
+
+.vehicle-card {
+  background-color: $color-surface-white;
+  border: 1px solid $color-chrome;
+  border-radius: $radius-md;
+  overflow: hidden;
+  box-shadow: $shadow-card;
+  display: flex;
+  flex-direction: column;
+
+  &__media {
+    position: relative;
+    height: 210px;
+    background-color: $color-chrome-light;
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__dorsal {
+    position: absolute;
+    top: $space-xs;
+    right: $space-xs;
+    background-color: $color-burgundy;
+    color: $color-surface-white;
+    font-family: $font-display;
+    font-weight: 700;
+    padding: 0.25rem 0.65rem;
+    border-radius: $radius-sm;
+    border: 1px solid $color-chrome;
+  }
+
+  &__body {
+    padding: $space-md;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: $space-xs;
+  }
+
+  &__category {
+    font-size: $fs-xs;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: $color-leather;
+    font-weight: 700;
+  }
+
+  &__title {
+    font-size: $fs-lg;
+  }
+
+  &__specs {
+    display: flex;
+    gap: $space-md;
+    padding: $space-xs 0;
+    border-top: 1px solid $color-chrome-light;
+    border-bottom: 1px solid $color-chrome-light;
+    margin: $space-xs 0;
+  }
+
+  &__spec {
+    display: flex;
+    gap: 0.35rem;
+    font-size: $fs-sm;
+
+    dt {
+      color: $color-text-muted;
+    }
+
+    dd {
+      font-weight: 600;
+    }
+  }
+
+  &__btn {
+    margin-top: auto;
+    padding: 0.65rem 1rem;
+    background-color: $color-racing-green;
+    color: $color-surface-white;
+    border: none;
+    border-radius: $radius-sm;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background-color: $color-racing-green-dark;
+    }
+  }
+}
+
+.spec-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $space-sm;
+
+  &__backdrop {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(28, 30, 33, 0.7);
+  }
+
+  &__content {
+    position: relative;
+    background-color: $color-surface-white;
+    border-radius: $radius-md;
+    border: 2px solid $color-leather;
+    max-width: 600px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: $space-md;
+    z-index: 1;
+  }
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: $space-sm;
+    margin-bottom: $space-sm;
+  }
+
+  &__badge {
+    font-size: $fs-xs;
+    font-weight: 700;
+    color: $color-burgundy;
+    text-transform: uppercase;
+  }
+
+  &__close {
+    background: none;
+    border: 1px solid $color-chrome;
+    border-radius: $radius-sm;
+    font-size: $fs-lg;
+    line-height: 1;
+    padding: 0.2rem 0.6rem;
+    cursor: pointer;
+  }
+
+  &__image {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    border-radius: $radius-sm;
+    margin-bottom: $space-sm;
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: $space-xs;
+    background-color: $color-bg-cream;
+    padding: $space-sm;
+    border-radius: $radius-sm;
+    margin-bottom: $space-sm;
+  }
+
+  &__item {
+    dt {
+      font-size: $fs-xs;
+      color: $color-text-muted;
+    }
+
+    dd {
+      font-weight: 700;
+      font-size: $fs-sm;
+    }
+  }
+
+  &__history {
+    h3 {
+      font-size: $fs-md;
+      margin-bottom: 0.35rem;
+    }
+
+    p {
+      font-size: $fs-sm;
+      color: $color-text-dark;
+    }
+  }
+}
