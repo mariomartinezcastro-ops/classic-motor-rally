@@ -1,0 +1,49 @@
+// 1. Paleta Cromática (Tonos clásicos, cuero, cromo y verde carreras)
+$color-racing-green: #0b3b24;       // Principal: British Racing Green
+$color-racing-green-dark: #062415;  // Hover / Estados activos
+$color-burgundy: #6b1d2f;           // Secundario: Burdeos clásico
+$color-leather: #8c5332;            // Acento: Cuero tostado
+$color-leather-light: #d9b99b;      // Detalles cálidos
+$color-chrome: #d4d7dc;             // Bordes metálicos / Cromo
+$color-chrome-light: #f4f5f7;       // Superficies suaves
+
+// Neutros y Fondos
+$color-bg-cream: #faf8f5;           // Fondo principal cálido (papel clásico)
+$color-surface-white: #ffffff;      // Tarjetas y formularios
+$color-text-dark: #1c1e21;          // Texto principal (alto contraste WCAG)
+$color-text-muted: #525860;         // Texto secundario
+
+// Estados semánticos
+$color-success: #1e6b43;
+$color-warning: #b87324;
+$color-error: #a62639;
+
+// 2. Tipografía
+$font-display: 'Playfair Display', Georgia, serif;
+$font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+// Escala tipográfica fluida / modular
+$fs-xs: 0.75rem;     // 12px
+$fs-sm: 0.875rem;    // 14px
+$fs-base: 1rem;      // 16px
+$fs-md: 1.125rem;    // 18px
+$fs-lg: 1.5rem;      // 24px
+$fs-xl: 2.25rem;     // 36px
+$fs-2xl: 3rem;       // 48px
+
+// 3. Espaciados (Escala 8pt)
+$space-xs: 0.5rem;   // 8px
+$space-sm: 1rem;     // 16px
+$space-md: 1.5rem;   // 24px
+$space-lg: 2.5rem;   // 40px
+$space-xl: 4rem;     // 64px
+
+// 4. Bordes y Sombras
+$radius-sm: 4px;
+$radius-md: 8px;
+$shadow-card: 0 4px 12px rgba(28, 30, 33, 0.08);
+
+// 5. Breakpoints Mobile-First (Auditoría: 375px, 768px, 1440px)
+$bp-mobile: 375px;
+$bp-tablet: 768px;
+$bp-desktop: 1440px;
