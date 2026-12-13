@@ -8,7 +8,7 @@
     "category": "Gran Turismo",
     "power": "265 CV",
     "history": "Unidad restaurada en British Racing Green. Participó en el Rally de Regularidad de los Pirineos en 1968.",
-    "image": "https://images.unsplash.com/photo-1566024164372-0281f1133aa6?auto=format&fit=crop&w=800&q=80",
+    "image": "images/jaguar-etype.jpg",
     "featured": true
   },
   {
@@ -20,7 +20,7 @@
     "category": "Sport Clásico",
     "power": "210 CV",
     "history": "Chasis aligerado homologado para competición. Conserva su motor bóxer original de 6 cilindros.",
-    "image": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80",
+    "image": "images/porsche-911.jpg",
     "featured": true
   },
   {
@@ -32,7 +32,7 @@
     "category": "Turismo Histórico",
     "power": "170 CV",
     "history": "Carrocería de aluminio (Alleggerita) preparada por Autodelta para pruebas europeas de turismos.",
-    "image": "https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=800&q=80",
+    "image": "images/alfa-giulia.jpg",
     "featured": true
   },
   {
@@ -44,7 +44,7 @@
     "category": "Rally Grupo B",
     "power": "215 CV",
     "history": "Tracción integral permanente con historial documentado en tramos cronometrados del norte de España.",
-    "image": "https://images.unsplash.com/photo-1614200187524-dc4b892acf16?auto=format&fit=crop&w=800&q=80",
+    "image": "images/lancia-delta.jpg",
     "featured": false
   },
   {
@@ -56,7 +56,7 @@
     "category": "Sport Clásico",
     "power": "150 CV",
     "history": "Roadster británico con interior en cuero coñac y overdrive de cuatro velocidades en perfecto estado.",
-    "image": "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=800&q=80",
+    "image": "images/austin-healey.jpg",
     "featured": false
   },
   {
@@ -68,7 +68,7 @@
     "category": "Gran Turismo",
     "power": "170 CV",
     "history": "Equipado con techo rígido desmontable Pagoda e inyección mecánica Bosch de seis cilindros en línea.",
-    "image": "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=800&q=80",
+    "image": "images/mercedes-pagoda.jpg",
     "featured": false
   }
 ]
