@@ -1,59 +1,24 @@
-# ClassicMotorRally
+# I Rally & Concentración Histórica Classic Motor (DIW-T1)
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.1.
+Plataforma web oficial desarrollada en Angular para la asociación **Classic Motor Club**, diseñada bajo una estética clásica y técnica (British Racing Green, burdeos, cuero y cromo).
 
-## Development server
+## Enlaces del Proyecto
 
-To start a local development server, run:
+- **Repositorio Público (GitHub):** [(https://github.com/mariomartinezcastro-ops/classic-motor-rally.git)]
+- **Aplicación en Producción:** [(https://classic-motor-rally-nine.vercel.app/)]
 
-```bash
-ng serve
-```
+## Arquitectura y Características Técnicas
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- **Framework:** Angular (exclusivamente *Standalone Components* y enrutado nativo mediante `provideRouter`).
+- **Estado Reactivo:** Gestión del catálogo filtrable, ficha técnica modal e inscripción dinámica mediante *Angular Signals* (`signal` y `computed`) y servicio compartido (`VehicleService`) alimentado por JSON local (`src/app/data/vehicles.json`).
+- **Estilos:** SCSS modular con tokens centralizados en `src/styles/_variables.scss`, maquetación propia con Flexbox y CSS Grid, y metodología BEM pura (máximo 3 niveles de anidamiento).
+- **Responsive y Accesibilidad:** Diseño *Mobile-First* verificado en `375px`, `768px` y `1440px`, HTML5 semántico, atributo `lang="es"`, textos alternativos `alt` descriptivos e indicador `:focus-visible`.
+- **Guía de Estilo:** Disponible en la ruta `/guia-estilo` desde la navegación principal.
 
-## Code scaffolding
+## Declaración de Uso de Herramientas de Apoyo e Inteligencia Artificial
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- **Herramientas consultadas:** Gemini.
+- **Áreas donde prestó asistencia:** Usada para la paleta de colores, la tipogradia, las escalas y los estilos. También para ayudarme con los archivos.
+- **Validaciones realizadas:** Todos los archivos han sido revisados y cualquier cosa que ha hecho la IA ha sido entendida y tambien se ha revisado que se hayan cumplido todos los requisitos.
 
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+> «El alumno debe ser capaz de explicar y modificar en directo cualquier parte de su código; lo que no sepa explicar no se considerará de su autoría».
