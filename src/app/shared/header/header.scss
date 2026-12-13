@@ -1,0 +1,104 @@
+@use '../../../styles/variables' as *;
+
+.header {
+  background-color: $color-racing-green;
+  color: $color-surface-white;
+  border-bottom: 3px solid $color-leather;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  &__container {
+    max-width: $bp-desktop;
+    margin: 0 auto;
+    padding: $space-sm;
+    display: flex;
+    flex-direction: column;
+    gap: $space-sm;
+    align-items: center;
+
+    @media (min-width: $bp-tablet) {
+      flex-direction: row;
+      justify-content: space-between;
+      padding: $space-sm $space-md;
+    }
+  }
+
+  &__logo {
+    display: flex;
+    align-items: center;
+    gap: $space-xs;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  &__emblem {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 2px solid $color-chrome;
+    background-color: $color-burgundy;
+    font-family: $font-display;
+    font-weight: 700;
+    font-size: $fs-md;
+  }
+
+  &__brand {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__title {
+    font-family: $font-display;
+    font-size: $fs-md;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+
+  &__subtitle {
+    font-size: $fs-xs;
+    color: $color-leather-light;
+  }
+
+  &__list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: $space-xs;
+
+    @media (min-width: $bp-tablet) {
+      gap: $space-sm;
+    }
+  }
+
+  &__link {
+    display: inline-block;
+    padding: 0.4rem 0.75rem;
+    color: $color-chrome-light;
+    text-decoration: none;
+    font-size: $fs-sm;
+    font-weight: 500;
+    border-radius: $radius-sm;
+    transition: background-color 0.2s ease, color 0.2s ease;
+
+    &:hover {
+      background-color: $color-racing-green-dark;
+      color: $color-surface-white;
+    }
+
+    &--active {
+      background-color: $color-leather;
+      color: $color-surface-white;
+      font-weight: 600;
+    }
+
+    &--highlight {
+      border: 1px solid $color-chrome;
+    }
+  }
+}
+

@@ -1,0 +1,39 @@
+@use '../../../styles/variables' as *;
+
+.footer {
+  background-color: $color-racing-green-dark;
+  color: $color-chrome;
+  border-top: 3px solid $color-leather;
+  margin-top: auto;
+
+  &__container {
+    max-width: $bp-desktop;
+    margin: 0 auto;
+    padding: $space-md $space-sm;
+    display: flex;
+    flex-direction: column;
+    gap: $space-sm;
+    text-align: center;
+
+    @media (min-width: $bp-tablet) {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      text-align: left;
+      padding: $space-md;
+    }
+  }
+
+  &__title {
+    font-family: $font-display;
+    font-size: $fs-md;
+    color: $color-surface-white;
+    margin-bottom: 0.25rem;
+  }
+
+  &__text,
+  &__copy {
+    font-size: $fs-xs;
+    color: $color-leather-light;
+  }
+}
